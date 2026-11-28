@@ -129,6 +129,15 @@ namespace ffxivsim.Practice
             }
         }
 
+        /// <summary>The party's real run speed (raidsim characters run a bit slower than 6 y/s).</summary>
+        float PartySpeed()
+        {
+            CharacterState cs = spotSelector != null ? spotSelector.player.characterState : null;
+            if (cs == null) return Sim.MoveSpeed;
+            float v = cs.defaultSpeed > 0 ? cs.defaultSpeed : cs.currentSpeed;
+            return v > 0.5f ? v : Sim.MoveSpeed;
+        }
+
         float DetectFloorY()
         {
             if (spotSelector != null)
@@ -201,7 +210,7 @@ namespace ffxivsim.Practice
             int ri = CurrentRoleIndex();
             Drill d = Fight.drills.Find(x => x.id == DrillId) ?? Fight.drills[0];
             Rng.Reseed((int)(FightTimeline.Instance.RngSeed % int.MaxValue));
-            sim = new Sim((Role)ri) { externalMovement = true, autopilot = Autopilot };
+            sim = new Sim((Role)ri) { externalMovement = true, autopilot = Autopilot, moveSpeed = PartySpeed() };
             Fight.setup(sim);
             d.build(sim);
             sim.onPlayerFail = _ =>
@@ -338,7 +347,7 @@ namespace ffxivsim.Practice
             {
                 Vec p = ToSim(cur);
                 Vec d = plan.Value - p;
-                float l = d.Len, step = Sim.MoveSpeed * dt;
+                float l = d.Len, step = sim.moveSpeed * dt;
                 if (l > 0.05f)
                 {
                     Vec np = l <= step ? plan.Value : p + d * (step / l);

@@ -43,12 +43,13 @@ namespace ffxivsim.Practice.Tests
             runner.SetRole(role);
             yield return null;
 
-            // negative control: player stands still in the middle column during メメント・モリ
+            // negative control: the player stands still in the middle (Necron: メメント・モリ, Enuo: ディープフリーズ)
             runner.Autopilot = false;
             var ctrl = new Result();
-            yield return RunInner(runner, "mm", ctrl, true);
-            if (ctrl.player == 0) { failed = true; Log("CONTROL FAILED: parked player took no misses in mm"); }
-            else Log($"control ok: parked player -> {ctrl.player} misses ({ctrl.firstPlayerMsg})");
+            string ctrlId = runner.Fight.controlDrill ?? runner.Fight.drills[0].id;
+            yield return RunInner(runner, ctrlId, ctrl, true);
+            if (ctrl.player == 0) { failed = true; Log("CONTROL FAILED: parked player took no misses in " + ctrlId); }
+            else Log($"control ok ({ctrlId}): parked player -> {ctrl.player} misses ({ctrl.firstPlayerMsg})");
 
             runner.Autopilot = true;
             var ids = runner.Fight.drills.Select(d => d.id).ToList();
@@ -84,8 +85,8 @@ namespace ffxivsim.Practice.Tests
             Sim sim = runner.Sim;
             if (sim == null) { res.msgs.Add("did not start"); yield break; }
             gameSpeed?.SetValue(FightTimeline.Instance, speed);
-            float limit = sim.endTime + 15f;
-            while (runner.Sim == sim && !runner.Ended && sim.t < limit)
+            // endTime grows while the drill runs (mechanics schedule their parts when they start)
+            while (runner.Sim == sim && !runner.Ended && sim.t < sim.endTime + 15f)
             {
                 if (park)
                 {

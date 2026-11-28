@@ -86,9 +86,9 @@ namespace ffxivsim.Practice
             drill.interactable = !playing;
             role.interactable = !playing;
             int di = runner.Fight.drills.FindIndex(d => d.id == runner.DrillId);
-            if (!playing && di >= 0 && drill.value != di)
+            if (di >= 0 && drill.value != di)
                 drill.SetValueWithoutNotify(di);
-            if (!playing && role.value != runner.CurrentRoleIndex())
+            if (role.value != runner.CurrentRoleIndex())
                 role.SetValueWithoutNotify(runner.CurrentRoleIndex());
             pauseBtn.interactable = sim != null && !runner.Ended;
             string p = runner.Paused ? "再開" : "一時停止";

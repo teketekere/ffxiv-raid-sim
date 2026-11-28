@@ -116,6 +116,7 @@ namespace ffxivsim.Practice.Necron
             name = "極永遠の闇討滅戦",
             scenePath = "Assets/FFXIV/Fights/NecronEX/Scenes/necron_ex.unity",
             drills = Drills,
+            controlDrill = "mm",
             setup = sim =>
             {
                 sim.arena = Arena.Rect(S.HW, S.HH);

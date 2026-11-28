@@ -153,6 +153,8 @@ namespace ffxivsim.Practice
     public sealed class Sim
     {
         public const float MoveSpeed = 6f;
+        /// <summary>Run speed of the party (y/s). The browser version uses MoveSpeed; the Unity host sets the characters' real speed.</summary>
+        public float moveSpeed = MoveSpeed;
         public const float BodyR = 0.5f;
         public const float ArenaR = 20f;
 
@@ -384,7 +386,7 @@ namespace ffxivsim.Practice
                     continue;
                 if (a.isPlayer && !(autopilot && input.Len == 0))
                 {
-                    if (input.Len > 0) a.pos = a.pos + Norm(input) * (MoveSpeed * dt);
+                    if (input.Len > 0) a.pos = a.pos + Norm(input) * (moveSpeed * dt);
                 }
                 else
                 {
@@ -393,7 +395,7 @@ namespace ffxivsim.Practice
                     {
                         Vec d = target.Value - a.pos;
                         float l = d.Len;
-                        float stepLen = MoveSpeed * dt;
+                        float stepLen = moveSpeed * dt;
                         if (l > 0.02f) a.pos = l <= stepLen ? target.Value : a.pos + d * (stepLen / l);
                     }
                 }

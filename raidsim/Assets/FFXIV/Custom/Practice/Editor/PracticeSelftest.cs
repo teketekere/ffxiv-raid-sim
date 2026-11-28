@@ -1,5 +1,5 @@
 // Batch: Unity.exe -batchmode -projectPath <raidsim> -executeMethod ffxivsim.Practice.EditorTools.PracticeSelftest.Run
-//        [-practiceScene <scene>] [-practiceDrills id1,id2] [-practiceReport <file>] [-practiceSpeed 4]
+//        [-practiceFight necron|enuo] [-practiceScene <scene>] [-practiceDrills id1,id2] [-practiceReport <file>] [-practiceSpeed 4]
 // (no -quit; the runner exits the editor with 0 = OK, 1 = failure, 2 = setup error)
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -32,7 +32,7 @@ namespace ffxivsim.Practice.EditorTools
         [MenuItem("Tools/Practice/Run Self-test (all drills)")]
         public static void Run()
         {
-            string scene = Arg("-practiceScene", Necron.NecronFight.Def.scenePath);
+            string scene = Arg("-practiceScene", (PracticeFights.Find(Arg("-practiceFight", "necron")) ?? Necron.NecronFight.Def).scenePath);
             string drills = Arg("-practiceDrills", "");
             string report = Arg("-practiceReport", "");
             string speed = Arg("-practiceSpeed", "4");

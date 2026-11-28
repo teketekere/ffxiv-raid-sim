@@ -93,7 +93,7 @@ namespace ffxivsim.Practice
             Quaternion bill = cam != null ? cam.transform.rotation : Quaternion.identity;
 
             // ---- arena: dark base so the telegraphs read like the browser version ----
-            Color32 arenaBase = Col("rgba(14,10,24,0.62)");
+            Color32 arenaBase = Col(sim.arenaStyle == "adds" ? "rgba(10,22,38,0.62)" : "rgba(14,10,24,0.62)");
             if (sim.arena.circle)
                 floorBuf.Disc(G.Zero, sim.arena.r, arenaBase, 72, false);
             else
@@ -150,6 +150,10 @@ namespace ffxivsim.Practice
                 if (d.text != null && tp.HasValue) Label(tp.Value, 1.2f, d.text(), d.textColor ?? "#f3e9ff", 4f, bill);
             }
 
+            // ---- outer voids (portals) ----
+            for (int i = 0; i < sim.portals.Count; i++)
+                Void(sim.PortalPos(i), 1.4f, "#7b4dff", true, sim.t);
+
             // ---- AoEs ----
             foreach (var a in sim.aoes)
             {
@@ -198,6 +202,19 @@ namespace ffxivsim.Practice
                     float ang = G.AngleOf(b - a);
                     topBuf.Tri(m + G.Polar(ang, 0.8f), m + G.Polar(ang + 143, 0.8f), m + G.Polar(ang - 143, 0.8f), c, false);
                 }
+                if (t.icon != null)
+                {
+                    // shape icon near the arrow head (where it goes off); lines into the boss stop short of it
+                    Vec ip = G.Lerp(a, b, b.Len < 0.5f ? 0.72f : 0.85f);
+                    Color32 ic = Col("#e7d4ff");
+                    topBuf.Disc(ip, 1.3f, Col("#1a1024"), 28, false);
+                    if (t.icon == "●") topBuf.Disc(ip, 0.8f, ic, 28, false);
+                    else
+                    {
+                        topBuf.Ring(ip, 0.65f, 0.9f, ic, 28, false);
+                        topBuf.Ring(ip, 0.2f, 0.4f, ic, 16, false);
+                    }
+                }
             }
 
             // ---- objects ----
@@ -210,6 +227,11 @@ namespace ffxivsim.Practice
                 {
                     Orb(p, o.size * 0.3f, o.color ?? "#ffffff", glow ? 0.75f : 0.25f);
                     if (glow) topBuf.Disc(p, o.size * 0.6f, Col(o.color ?? "#ffffff", 0.35f), 32, false);
+                }
+                else if (o.kind == "void" || o.kind == "chaser")
+                {
+                    bool g = o.glow != null && o.glow();
+                    Void(p, o.size * (g ? 1.7f : 1f), o.color ?? "#7b4dff", g, sim.t);
                 }
                 else
                 {
@@ -250,6 +272,30 @@ namespace ffxivsim.Practice
             topBuf.Apply();
             for (int i = labelsUsed; i < labels.Count; i++) if (labels[i].gameObject.activeSelf) labels[i].gameObject.SetActive(false);
             for (int i = orbsUsed; i < orbs.Count; i++) if (orbs[i].go.activeSelf) orbs[i].go.SetActive(false);
+        }
+
+        /// <summary>A "void" (無): dark disc with three spinning arcs (drawn over the arena edge too).</summary>
+        void Void(Vec p, float size, string color, bool glow, float t)
+        {
+            if (glow) topBuf.Disc(p, size * 1.35f, Col("#d8b5ff", 0.28f), 32, false);
+            topBuf.Disc(p, size, Col("#120a1c", 0.95f), 32, false);
+            Color32 c = Col(color);
+            for (int i = 0; i < 3; i++)
+            {
+                float a0 = t * 3 * Mathf.Rad2Deg + i * 120;
+                float r = size * (0.45f + i * 0.18f);
+                Arc(p, r - 0.05f, r + 0.05f, a0, 206, c);
+            }
+        }
+
+        void Arc(Vec c, float r0, float r1, float fromDeg, float spanDeg, Color32 col)
+        {
+            int seg = Mathf.Max(4, Mathf.CeilToInt(spanDeg / 12));
+            for (int i = 0; i < seg; i++)
+            {
+                float a = fromDeg + spanDeg * i / seg, b = fromDeg + spanDeg * (i + 1) / seg;
+                topBuf.Quad(G.Polar(a, r0, c), G.Polar(a, r1, c), G.Polar(b, r1, c), G.Polar(b, r0, c), col, false);
+            }
         }
 
         void Hand(Vec p)

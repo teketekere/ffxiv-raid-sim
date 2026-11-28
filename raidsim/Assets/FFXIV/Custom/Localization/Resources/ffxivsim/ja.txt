@@ -83,6 +83,7 @@ re:Ranged (\d)	レンジ$1
 
 # タイムライン名
 Necron EX	極永遠の闇討滅戦
+Enuo EX	極エヌオー討滅戦
 
 # ---------- メインバー・各メニュー ----------
 Actions & Traits	アクション＆トレイト
@@ -226,6 +227,7 @@ Connection to the Asset Bundle server was lost.<br>The server is most likely dow
 
 # ---------- 名前の置き換え (部分一致) ----------
 sub:Necron	永遠の闇
+sub:Enuo	エヌオー
 
 # ---------- 戦闘選択 (ギミック名は英語のまま、コンテンツ名だけ日本語に) ----------
 A8S: Gavel (BLU)	律動編零式4層: Gavel (青魔)

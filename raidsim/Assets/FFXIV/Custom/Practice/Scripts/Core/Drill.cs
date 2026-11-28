@@ -22,12 +22,15 @@ namespace ffxivsim.Practice
         /// <summary>Sets arena, boss, waymarks and start positions on a fresh Sim.</summary>
         public Action<Sim> setup;
         public List<Drill> drills;
+        /// <summary>Self-test negative control: a drill a player parked at the centre must fail.</summary>
+        public string controlDrill;
     }
 
     public static class PracticeFights
     {
         public static readonly List<PracticeFight> All = new List<PracticeFight>
         {
+            Enuo.EnuoFight.Def,
             Necron.NecronFight.Def,
         };
 
