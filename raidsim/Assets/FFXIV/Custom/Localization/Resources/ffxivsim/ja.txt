@@ -1,0 +1,228 @@
+# ffxivsim 日本語化テーブル (JapaneseLocalization.cs が読む)
+# 書式: 英語<TAB>日本語 / re:正規表現<TAB>置換 / sub:部分一致<TAB>置換。\n は改行。
+# 用語はできるだけ FF14 日本語クライアントに合わせる。
+
+# ---------- 共通ボタン・ダイアログ ----------
+Apply	適用
+Cancel	キャンセル
+Yes	はい
+No	いいえ
+Close	閉じる
+Back	戻る
+Exit	終了
+Edit	編集
+Select	選択
+Default	初期値
+Done	完了
+Check	確認
+Enable	有効
+Disable	無効
+Always	常に
+Never	しない
+Empty	なし
+Unknown	不明
+Are you sure?	よろしいですか？
+You have unsaved changes.	保存していない変更があります。
+Do you want to quit?	終了しますか？
+Do you want to exit the editor?	エディタを終了しますか？
+Would you like to retry?	再試行しますか？
+Press a key	キーを押してください
+Understood	了解
+
+# ---------- 戦闘画面 ----------
+Start	開始
+Pause	一時停止
+Paused	一時停止中
+Reset	リセット
+Reload	リロード
+Load	読み込み
+Same RNG	同じ乱数
+Main Menu	メインメニュー
+Config	コンフィグ
+Layout Editor	レイアウト編集
+re:Preset (\d+)	プリセット$1
+Party List	パーティリスト
+Enemy List	エネミーリスト
+Hotbar	ホットバー
+Cast Bar	キャストバー
+Target Info	ターゲット情報
+Target Cast Bar	ターゲットのキャストバー
+Target Health Bar	ターゲットのHPバー
+Target Status Effects	ターゲットのステータス
+Status	ステータス
+Buffs	強化効果
+Debuffs	弱体効果
+Damage Feed	ダメージ表示
+Minimap	ミニマップ
+Chat	チャット
+Command Panel	コマンドパネル
+Bot Visibility:	ボットの表示:
+Show	表示
+Hide Characters	キャラクターのみ非表示
+Completely Hidden	完全に非表示
+Your role:	担当ロール:
+CASTING	詠唱中
+INTERRUPTED!	中断！
+Cast	詠唱
+Spell	魔法
+No Death	不死
+Enemy	敵
+Player	プレイヤー
+re:(<sprite[^>]*>)Player	$1プレイヤー
+Unknown Action	不明なアクション
+Unknown Cast	不明な詠唱
+Sprint macro​	スプリントマクロ
+This will let you choose if the bots are visible or not. Great for practicing the mechanic without relaying on them for your own position.<br><br>- <b>Hide Characters</b> means that only the nameplate and model of the bots are hidden.<br><br>- <b>Completely Hidden</b> means that everything regarding the bots are hidden, no tether visuals, no debuff visuals, nothing. This setting can make some timelines incredibly difficult or impossible to do.	ボットを表示するかどうかを選べます。ボットの位置に頼らずに自分の立ち位置を練習したいときに便利です。<br><br>- <b>キャラクターのみ非表示</b>: ボットの名前とモデルだけを隠します。<br><br>- <b>完全に非表示</b>: 線・デバフの表示などボットに関するものをすべて隠します。タイムラインによっては非常に難しく、または処理不能になります。
+This will let you choose if the bots are visible or not. Great for<br>practicing the mechanic without relaying on them for your own position.<br><br>- <b>Hide Characters</b> means that only the nameplate and model of the bots are hidden.<br><br>- <b>Completely Hidden</b> means that everything regarding the bots are hidden,<br>no tether visuals, no debuff visuals, nothing. This setting can make some timelines<br>incredibly difficult or impossible to do correctly. Try it out yourself to see how it is.	ボットを表示するかどうかを選べます。ボットの位置に頼らずに<br>自分の立ち位置を練習したいときに便利です。<br><br>- <b>キャラクターのみ非表示</b>: ボットの名前とモデルだけを隠します。<br><br>- <b>完全に非表示</b>: 線・デバフの表示などボットに関するものをすべて隠します。<br>タイムラインによっては非常に難しく、または正しく処理できなくなります。
+
+# ボット名 (ボットの名前表示 = ロール)
+re:Tank (\d)	タンク$1
+re:Healer (\d)	ヒーラー$1
+re:Melee (\d)	メレー$1
+re:Ranged (\d)	レンジ$1
+
+# タイムライン名
+Necron EX: Memento Mori (trial)	極永遠の闇: メメント・モリ (試作)
+
+# ---------- メインバー・各メニュー ----------
+Actions & Traits	アクション＆トレイト
+User Macros	ユーザーマクロ
+Keybind	キーバインド
+Timeline Config	タイムライン設定
+Settings	設定
+Exit Game	ゲーム終了
+HUD Layout	HUDレイアウト
+Actions	アクション
+General	一般
+Role	ロール
+Blue Mage	青魔道士
+Reset Hotbar	ホットバーをリセット
+Clear All Macros	すべてのマクロを削除
+Clear and delete all of your created macros	作成したマクロをすべて削除します
+Export All Macros	すべてのマクロを書き出し
+Export your whole macro library to clipboard	マクロをすべてクリップボードに書き出します
+Import All Macros	すべてのマクロを読み込み
+Import a whole macro library from clipboard	クリップボードからマクロをすべて読み込みます
+Icons	アイコン
+Name	名前
+Timeline Configuration	タイムライン設定
+Import Config	設定を読み込み
+Export Config	設定を書き出し
+
+# ---------- 設定メニュー ----------
+Configuration	設定
+Display	表示
+Keybinds	キー設定
+Controller Binds	コントローラー設定
+Hardware	ハードウェア
+Software	ソフトウェア
+Fullscreen	フルスクリーン
+Resolution	解像度
+HUD Scale	HUDの大きさ
+Audio Volume	音量
+Camera Sensitivity	カメラ感度
+Invert Camera X-Axis	カメラのX軸を反転
+Invert Camera Y-Axis	カメラのY軸を反転
+Invert	反転
+Movement Type	移動タイプ
+Standard	スタンダード
+Legacy	レガシー
+Standard Type Camera Auto-Adjustement	スタンダード時のカメラ自動調整
+Only When Moving	移動中のみ
+Mouse Cursor Type	マウスカーソルの種類
+Bot Name Type	ボットの名前表示
+Basic	基本 (AI1〜)
+Roles	ロール
+Western Short Roles	海外式略称 (MT/OT/M1…)
+Eastern Short Roles	日本式略称 (MT/ST/D1…)
+Role Colored Bot Names	ボット名をロール色で表示
+RNG Mode Type	乱数のモード
+Pure Random	完全ランダム
+No Repeats	同じ結果を連続させない
+Loop All Options Once	全パターンを一巡させる
+Simulated Ping	疑似Ping
+Automatic Updates	自動アップデート
+Check For Updates	アップデートを確認
+Exit Program	ソフトを終了
+Return to main menu	メインメニューへ戻る
+Open Settings	設定を開く
+Open Editor	エディタを開く
+User Interface Layout Editor	UIレイアウト編集
+Play Timeline	タイムラインを再生
+Reset Timeline	タイムラインをリセット
+re:Pause (\d)	一時停止$1
+re:Hotbar Slot (\d+)	ホットバー スロット$1
+Unbound	未設定
+KeyCode	キー
+Move Forwards	前進
+Move Backwards	後退
+Move Left / Turn Left	左移動／左旋回
+Move Right / Turn Right	右移動／右旋回
+Strafe Left	左へ平行移動
+Strafe Right	右へ平行移動
+Jump	ジャンプ
+Fly Up	上昇
+Fly Down	下降
+Target	ターゲット
+Target Self	自分をターゲット
+Activate Chat	チャット入力
+Toggle Chat	チャット表示の切り替え
+Next Chat Message	次のチャット履歴
+Previous Chat Message	前のチャット履歴
+Toggle Minimap	ミニマップ表示の切り替え
+Toggle Free Camera Mode	フリーカメラの切り替え
+Toggle Hud Layout Editor	HUDレイアウト編集の切り替え
+Adjust Camera	カメラ調整
+Increase Camera Offset	カメラの高さを上げる
+Decrease Camera Offset	カメラの高さを下げる
+Reset Camera Offset	カメラの高さをリセット
+Reset Free Camera Speed	フリーカメラの速度をリセット
+re:Action Execution Modifier (\d)	アクション実行の修飾キー$1
+D-Pad/Up	十字キー上
+D-Pad/Down	十字キー下
+D-Pad/Left	十字キー左
+D-Pad/Right	十字キー右
+This setting let's you choose how you want randomness to behave. This choice only affects certain random behavior.<br><br>Pure Random means that all random numbers will be completely random every time with no restrictions. This is what the old behavior was.<br><br>No Repeats means that the same random number cannot be rolled twice in a row, this gurantees every run you receive a different outcome.<br><br>Loop All Options Once means that the same random number cannot appear until all other options have been rolled at least once for each random roll. This will let you practice all variations of a mechanic before it will start to repeat the random rolls.	ランダム要素の決まり方を選べます。一部のランダム要素にだけ効きます。<br><br>完全ランダム: 毎回まったく制限なくランダムに決まります (以前の動き)。<br><br>同じ結果を連続させない: 同じ結果が2回続けて出ません。毎回ちがうパターンになります。<br><br>全パターンを一巡させる: すべてのパターンが1回ずつ出るまで同じ結果が出ません。ギミックの全パターンを練習してから繰り返しになります。
+This setting let's you choose how you want randomness to behave.<br>This choice only affects certain important randomized behavior.<br><br><b>Pure Random</b> means that all random numbers will be completely random<br>every time with no restrictions. This is what the old behavior was.<br><br><b>No Repeats</b> means that the same random number cannot be rolled<br>twice in a row, this gurantees every run you receive a different outcome.<br><br><b>Loop All Options Once</b> means that the same random number cannot appear<br>until all other options have been rolled at least once for each random roll.<br>This will let you practice all variations of a mechanic before it will start to repeat<br>the same random rolls that were already used before.	ランダム要素の決まり方を選べます。<br>重要な一部のランダム要素にだけ効きます。<br><br><b>完全ランダム</b>: 毎回まったく制限なくランダムに決まります<br>(以前の動き)。<br><br><b>同じ結果を連続させない</b>: 同じ結果が2回続けて出ません。<br>毎回ちがうパターンになります。<br><br><b>全パターンを一巡させる</b>: すべてのパターンが1回ずつ出るまで<br>同じ結果が出ません。ギミックの全パターンを練習してから<br>繰り返しになります。
+This setting let's you choose how you want the bot names to appear.<br><br>- <b>Basic</b> is the classic AI1-7 naming scheme that we all know.<br><br>- <b>Roles</b> is basic longer name based on the general role<br>such as Tank 1, Healer 2, Melee 1 or Ranged 2.<br><br>- <b>Western Short Roles</b> are MT, OT, H1, H2, M1, M2, R1, R2.<br><br>- <b>Eastern Short Roles</b> are MT, ST, H1, H2, D1, D2, D3, D4.	ボットの名前の表示方法を選べます。<br><br>- <b>基本</b>: おなじみの AI1〜7 という名前です。<br><br>- <b>ロール</b>: タンク1、ヒーラー2、メレー1、レンジ2 のような<br>ロールにもとづく名前です。<br><br>- <b>海外式略称</b>: MT, OT, H1, H2, M1, M2, R1, R2<br><br>- <b>日本式略称</b>: MT, ST, H1, H2, D1, D2, D3, D4
+This setting let's you choose how you want the bot names to appear.<br><br>- <b>Basic</b> is the classic AI1-7 naming scheme.<br><br>- <b>Roles</b> is basic long name based on the generic role such as Tank 1, Healer 2, Melee 1 or Ranged 2.<br><br>- <b>Western Short Roles</b> are MT, OT, H1, H2, M1, M2, R1, R2.<br><br>- <b>Eastern Short Roles</b> are MT, ST, H1, H2, D1, D2, D3, D4.	ボットの名前の表示方法を選べます。<br><br>- <b>基本</b>: AI1〜7 という名前です。<br><br>- <b>ロール</b>: タンク1、ヒーラー2、メレー1、レンジ2 のようなロールにもとづく名前です。<br><br>- <b>海外式略称</b>: MT, OT, H1, H2, M1, M2, R1, R2<br><br>- <b>日本式略称</b>: MT, ST, H1, H2, D1, D2, D3, D4
+This setting let's you choose what you want your theoretical simulated ping to be.<br>It will effect anything that is normally in the real game effected by ping as well.<br>Mainly server side position for snapshots and action delay. (To be implemented)<br><br><b>NOTE:</b> This is not used by most timelines yet.	疑似的な Ping (通信の遅れ) を設定します。<br>実際のゲームで Ping の影響を受けるもの (主にスナップショット時のサーバー側の位置、<br>アクションの遅延) に反映されます。(アクションの遅延は未実装)<br><br><b>注意:</b> ほとんどのタイムラインではまだ使われていません。
+
+# ---------- メインメニュー・アップデート ----------
+Help	ヘルプ
+Changelog	更新履歴
+re:Changelog - (v\.[\d.]+)	更新履歴 - $1
+Update	アップデート
+Update Notice	アップデートのお知らせ
+Update Progress	アップデートの進行状況
+Cancel Update	アップデートを中止
+Check for updates	アップデートを確認
+Restart	再起動
+Retry	再試行
+Skip	スキップ
+Downloading update...	アップデートをダウンロード中…
+Checking for updates...	アップデートを確認中…
+Up To Date	最新版です
+Updates skipped	アップデートをスキップしました
+Download Complete	ダウンロード完了
+Download Failed	ダウンロード失敗
+Broken Download	ダウンロードが壊れています
+Retrying download...	ダウンロードを再試行中…
+Verifying integrity...	ファイルを検証中…
+Update is valid. Restart is required.	アップデートを確認しました。再起動が必要です。
+Update is invalid. Redownloading...	アップデートが不正です。再ダウンロード中…
+Restart is required.	再起動が必要です。
+Existing Update Found	ダウンロード済みのアップデートがあります
+No download required	ダウンロードは不要です
+Launching updater...	アップデーターを起動中…
+Failed to find the updater!	アップデーターが見つかりません！
+Connection Lost	接続が切れました
+Estimated Time Left: Unknown	残り時間: 不明
+re:Estimated time left: (.+)	残り時間: $1
+re:Version: (.+)	バージョン: $1
+Couple shortcuts:\nYou can open the hud layout editor with <color=yellow>F2</color>, open this menu again with <color=yellow>F3</color> and quickly reload a timeline with <color=yellow>F4</color>.	ショートカット:\n<color=yellow>F2</color> で HUD レイアウト編集、<color=yellow>F3</color> でこのメニュー、<color=yellow>F4</color> でタイムラインをすぐにリロードできます。
+Connection Notice	接続のお知らせ
+Connection to the Asset Bundle server was lost.<br>The server is most likely down at the moment.<br><size=0.5em>​</size><br>This means that you will not see models and<br>other similar bigger graphical resources at all.<br>You will instead only see placeholder assets<br>when loading fights. This is a visual issue only.<br><size=0.5em>​</size><br>Current connection status is shown on the right.	アセットサーバーとの接続が切れました。<br>サーバーが停止している可能性があります。<br><size=0.5em>​</size><br>モデルなどの大きなグラフィックは表示されず、<br>戦闘を読み込んでも仮の見た目になります。<br>見た目だけの問題です。<br><size=0.5em>​</size><br>現在の接続状態は右側に表示されます。
+
+# ---------- 名前の置き換え (部分一致) ----------
+sub:Necron	永遠の闇

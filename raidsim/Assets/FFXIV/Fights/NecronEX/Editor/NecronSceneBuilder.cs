@@ -6,6 +6,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.Events;
+using TMPro;
 using dev.susybaka.raidsim.Actions;
 using dev.susybaka.raidsim.Bots;
 using dev.susybaka.raidsim.Characters;
@@ -36,8 +37,13 @@ namespace ffxivsim.NecronEX.EditorTools
                 throw new System.Exception($"Could not copy {SourceLine}");
             GameObject linePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(TargetLine);
 
-            AssetDatabase.DeleteAsset(TargetScene);
-            if (!AssetDatabase.CopyAsset(SourceScene, TargetScene))
+            if (AssetDatabase.LoadAssetAtPath<SceneAsset>(TargetScene) != null)
+            {
+                // Overwrite the file in place so the scene keeps its .meta / GUID across rebuilds.
+                System.IO.File.Copy(SourceScene, TargetScene, true);
+                AssetDatabase.ImportAsset(TargetScene, ImportAssetOptions.ForceUpdate);
+            }
+            else if (!AssetDatabase.CopyAsset(SourceScene, TargetScene))
                 throw new System.Exception($"Could not copy {SourceScene}");
             var scene = EditorSceneManager.OpenScene(TargetScene, OpenSceneMode.Single);
 
@@ -78,6 +84,7 @@ namespace ffxivsim.NecronEX.EditorTools
             if (boss == null)
                 throw new System.Exception("Boss not found");
             boss.characterName = "Necron";
+            boss.characterLevel = 100;
             boss.transform.position = ft.arenaOffset + new Vector3(0f, boss.transform.position.y - ft.arenaOffset.y, 15f);
             boss.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
             EditorUtility.SetDirty(boss);
@@ -93,6 +100,33 @@ namespace ffxivsim.NecronEX.EditorTools
             ft.timelineAbbreviation = "NECEX";
             ft.isCircle = false;
             ft.arenaBounds = new Vector3(15f, 0f, 15f);
+            ft.timelineLevel = 100;
+
+            // 3b) UI: drop the A8S-only selectors, relabel the spot selector to roles, rename the boss plate.
+            foreach (string n in new[] { "RegulatorLabel", "RegulatorSelection", "DebuffLabel", "DebuffSelection" })
+                foreach (GameObject g in FindAllByName(n))
+                    g.SetActive(false);
+            foreach (GameObject g in FindAllByName("ClockSpotLabel"))
+                foreach (TMP_Text t in g.GetComponentsInChildren<TMP_Text>(true))
+                {
+                    t.text = "Your role:";
+                    EditorUtility.SetDirty(t);
+                }
+            foreach (GameObject g in FindAllByName("ClockSpotSelection"))
+                foreach (TMP_Dropdown d in g.GetComponentsInChildren<TMP_Dropdown>(true))
+                {
+                    d.options = new List<TMP_Dropdown.OptionData>();
+                    foreach (string r in new[] { "MT", "ST", "H1", "H2", "D1", "D2", "D3", "D4" })
+                        d.options.Add(new TMP_Dropdown.OptionData(r));
+                    d.RefreshShownValue();
+                    EditorUtility.SetDirty(d);
+                }
+            foreach (TMP_Text t in Object.FindObjectsByType<TMP_Text>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (t.text != null && t.text.Contains("Brute Justice"))
+                {
+                    t.text = t.text.Replace("<b>Lv60</b>", "<b>Lv100</b>").Replace("Brute Justice", "Necron");
+                    EditorUtility.SetDirty(t);
+                }
 
             // 4) The code-driven mechanic.
             var go = new GameObject("NecronMementoMori");
@@ -102,6 +136,11 @@ namespace ffxivsim.NecronEX.EditorTools
             mech.boss = boss;
             mech.spotSelector = Object.FindFirstObjectByType<SpotSelector>(FindObjectsInactive.Include);
             mech.lineAoePrefab = linePrefab;
+            if (mech.spotSelector != null)
+            {
+                mech.spotSelector.aoz = false;   // A8S names bots "BLU n"; use the normal bot-name setting instead
+                EditorUtility.SetDirty(mech.spotSelector);
+            }
             if (mech.spotSelector == null)
                 Debug.LogWarning("[NecronSceneBuilder] SpotSelector not found; bots will not move.");
 
@@ -129,6 +168,15 @@ namespace ffxivsim.NecronEX.EditorTools
             EditorSceneManager.SaveScene(scene);
             AssetDatabase.SaveAssets();
             Debug.Log($"[NecronSceneBuilder] Built {TargetScene}");
+        }
+
+        static List<GameObject> FindAllByName(string name)
+        {
+            var found = new List<GameObject>();
+            foreach (Transform t in Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+                if (t.name == name)
+                    found.Add(t.gameObject);
+            return found;
         }
 
         static void EnsureFolder(string path)

@@ -2007,7 +2007,7 @@ MonoBehaviour:
   isCircle: 0
   timelineName: 'Necron EX: Memento Mori (trial)'
   timelineAbbreviation: NECEX
-  timelineLevel: 60
+  timelineLevel: 100
   timelinePlayerHealth: 10000
   timelineForbiddenActionIds:
   - AetherialManipulation
@@ -2120,7 +2120,7 @@ MonoBehaviour:
       performHiddenAction: 0
       randomEventPoolId: 0
       triggerMechanics:
-      - {fileID: 259147559}
+      - {fileID: 1100537120}
       onEvent:
         m_PersistentCalls:
           m_Calls: []
@@ -5549,75 +5549,6 @@ MonoBehaviour:
   sectorPriorities: []
   groupPriorities: 
   allowedRoles: 
---- !u!1 &259147557
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 259147558}
-  - component: {fileID: 259147559}
-  m_Layer: 0
-  m_Name: NecronMementoMori
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &259147558
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259147557}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 861886907}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &259147559
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 259147557}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 580fe64265de99245aba15b109415d6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ffxivsim.NecronEX.NecronMementoMoriMechanic
-  mechanicEnabled: 1
-  mechanicName: NecronEX_MementoMori
-  onlyTriggerOnce: 0
-  global: 0
-  log: 0
-  boss: {fileID: 1235478971}
-  spotSelector: {fileID: 485164200}
-  lineAoePrefab: {fileID: 7344027379633227572, guid: d354b4f15c87ab44b97abbd9f16ebd1c, type: 3}
-  prefabBaseWidth: 5.4
-  prefabBaseLength: 22
-  halfWidth: 15
-  halfHeight: 15
-  castTime: 5
-  smiteStart: 8
-  smiteEnd: 13
-  laneHalfWidth: 5
-  handWidth: 6
-  handRows:
-  - -12
-  - -6
-  - 0
-  - 6
-  - 12
-  forceLightSide: 0
-  forceLightSlot: -1
 --- !u!1001 &260678855
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -13725,7 +13656,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
       propertyPath: m_text
-      value: <sprite="enemy_ranks" name="a6"><b>Lv60</b> Brute Justice<sprite="letters_1_new"
+      value: <sprite="enemy_ranks" name="a6"><b>Lv100</b> Necron<sprite="letters_1_new"
         name="0" tint="FF7E95">
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -14859,7 +14790,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
       propertyPath: m_text
-      value: <sprite="enemy_ranks" name="a6"><b>Lv60</b> Brute Justice<sprite="letters_1_new"
+      value: <sprite="enemy_ranks" name="a6"><b>Lv100</b> Necron<sprite="letters_1_new"
         name="0" tint="FF7E95">
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -17951,7 +17882,7 @@ MonoBehaviour:
   changePlayerGroup: 0
   spotGroups: 
   defaultSpot: 7
-  aoz: 1
+  aoz: 0
 --- !u!225 &485164201
 CanvasGroup:
   m_ObjectHideFlags: 0
@@ -19892,7 +19823,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 'Your clock spot:'
+  m_text: 'Your role:'
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 8f586378b4e144a9851e7b34d9b748ee, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 79459efec17a4d00a321bdcc27bbc385, type: 2}
@@ -21925,7 +21856,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
       propertyPath: m_text
-      value: <sprite="enemy_ranks" name="a6"><b>Lv60</b> Brute Justice<sprite="letters_1_new"
+      value: <sprite="enemy_ranks" name="a6"><b>Lv100</b> Necron<sprite="letters_1_new"
         name="0" tint="FF7E95">
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -23028,7 +22959,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &781652902
 RectTransform:
   m_ObjectHideFlags: 0
@@ -25281,7 +25212,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 259147558}
+  - {fileID: 1100537119}
   m_Father: {fileID: 80726554}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &863521935
@@ -31089,6 +31020,77 @@ MonoBehaviour:
   sectorPriorities: []
   groupPriorities: 
   allowedRoles: 
+--- !u!1 &1100537118
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1100537119}
+  - component: {fileID: 1100537120}
+  m_Layer: 0
+  m_Name: NecronMementoMori
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1100537119
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100537118}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 861886907}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1100537120
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1100537118}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 580fe64265de99245aba15b109415d6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ffxivsim.NecronEX.NecronMementoMoriMechanic
+  mechanicEnabled: 1
+  mechanicName: NecronEX_MementoMori
+  onlyTriggerOnce: 0
+  global: 0
+  log: 0
+  boss: {fileID: 1235478971}
+  spotSelector: {fileID: 485164200}
+  lineAoePrefab: {fileID: 7344027379633227572, guid: d354b4f15c87ab44b97abbd9f16ebd1c, type: 3}
+  prefabBaseWidth: 5.4
+  prefabBaseLength: 22
+  halfWidth: 15
+  halfHeight: 15
+  castTime: 5
+  smiteStart: 8
+  smiteEnd: 13
+  laneHalfWidth: 5
+  handWidth: 6
+  handRows:
+  - -12
+  - -6
+  - 0
+  - 6
+  - 12
+  forceLightSide: 0
+  forceLightSlot: -1
+  botsIgnoreMechanic: 0
+  botsSkipAdjust: 0
 --- !u!4 &1102649226 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 113801657314259943, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -34420,7 +34422,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1213505413
 RectTransform:
   m_ObjectHideFlags: 0
@@ -34891,7 +34893,7 @@ MonoBehaviour:
   partyList: {fileID: 8978751010131656686}
   statusEffectParent: {fileID: 1488162030}
   statusEffectUpdateInterval: 3
-  characterLevel: 60
+  characterLevel: 100
   characterAggressionLevel: 6
   characterLetter: 0
   letterSpriteAsset: letters_1_new
@@ -38478,7 +38480,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
       propertyPath: m_text
-      value: <sprite="enemy_ranks" name="a6"><b>Lv60</b> Brute Justice<sprite="letters_1_new"
+      value: <sprite="enemy_ranks" name="a6"><b>Lv100</b> Necron<sprite="letters_1_new"
         name="0" tint="FF7E95">
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -39025,7 +39027,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
       propertyPath: m_text
-      value: <sprite="enemy_ranks" name="a6"><b>Lv60</b> Brute Justice<sprite="letters_1_new"
+      value: <sprite="enemy_ranks" name="a6"><b>Lv100</b> Necron<sprite="letters_1_new"
         name="0" tint="FF7E95">
       objectReference: {fileID: 0}
     - target: {fileID: 6422671347705823128, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -43896,35 +43898,35 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[0].m_Text
-      value: North
+      value: MT
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[1].m_Text
-      value: North East
+      value: ST
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[2].m_Text
-      value: East
+      value: H1
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[3].m_Text
-      value: South East
+      value: H2
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[4].m_Text
-      value: South
+      value: D1
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[5].m_Text
-      value: South West
+      value: D2
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[6].m_Text
-      value: West
+      value: D3
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[7].m_Text
-      value: North West
+      value: D4
       objectReference: {fileID: 0}
     - target: {fileID: 2803135006045228465, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Options.m_Options.Array.data[3].m_Color.a
@@ -44016,7 +44018,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3139603658311974634, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_text
-      value: North West
+      value: D4
       objectReference: {fileID: 0}
     - target: {fileID: 4577020902956621597, guid: 355bc87518964e04cafb4ee31987bfcf, type: 3}
       propertyPath: m_Size
@@ -49497,7 +49499,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1906125879
 RectTransform:
   m_ObjectHideFlags: 0
@@ -50399,7 +50401,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1941070994
 RectTransform:
   m_ObjectHideFlags: 0
