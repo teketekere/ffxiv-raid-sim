@@ -29,23 +29,11 @@ namespace ffxivsim.Localization
             var runner = ffxivsim.Practice.PracticeRunner.Instance;
             if (runner != null && !string.IsNullOrEmpty(practiceShots))
             {
-                runner.Hint = true;
-                runner.Autopilot = true;
-                runner.StopOnFail = false;
-                foreach (string spec in practiceShots.Split(','))
-                {
-                    string[] kv = spec.Split(':');
-                    float at = kv.Length > 1 ? float.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture) : 8f;
-                    runner.DrillId = kv[0];
-                    runner.Retry();
-                    float waited = 0;
-                    while ((runner.Sim == null || runner.Sim.t < at) && waited < at + 20)
-                    {
-                        waited += Time.unscaledDeltaTime;
-                        yield return null;
-                    }
-                    yield return Shot($"03_{kv[0]}_{at:0.#}");
-                }
+                // the panel settings live in PlayerPrefs (shared with normal play): put them back afterwards
+                bool hint0 = runner.Hint, auto0 = runner.Autopilot, stop0 = runner.StopOnFail;
+                string drill0 = runner.DrillId;
+                yield return PracticeShots(runner);
+                runner.Hint = hint0; runner.Autopilot = auto0; runner.StopOnFail = stop0; runner.DrillId = drill0;
             }
 
             ConfigMenu config = FindFirstObjectByType<ConfigMenu>(FindObjectsInactive.Include);
@@ -63,6 +51,28 @@ namespace ffxivsim.Localization
             if (Application.isBatchMode)
                 UnityEditor.EditorApplication.Exit(0);
 #endif
+        }
+
+        IEnumerator PracticeShots(ffxivsim.Practice.PracticeRunner runner)
+        {
+            runner.Hint = true;
+            runner.StopOnFail = false;
+            foreach (string spec in practiceShots.Split(','))
+            {
+                string[] kv = spec.Split(':');
+                float at = kv.Length > 1 ? float.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture) : 8f;
+                // "drill:sec:m" = the player stands still (shows the hint marker and miss marks)
+                runner.Autopilot = !(kv.Length > 2 && kv[2] == "m");
+                runner.DrillId = kv[0];
+                runner.Retry();
+                float waited = 0;
+                while ((runner.Sim == null || runner.Sim.t < at) && waited < at + 20)
+                {
+                    waited += Time.unscaledDeltaTime;
+                    yield return null;
+                }
+                yield return Shot($"03_{kv[0]}_{at:0.#}");
+            }
         }
 
         IEnumerator Shot(string name)

@@ -250,7 +250,21 @@ namespace ffxivsim.Practice
                     Color32 g = Rgba(125, 255, 154, 0.85f);
                     topBuf.DashedLine(me.pos, p.Value, 0.09f, 0.4f, g);
                     topBuf.Ring(p.Value, 0.72f, 0.86f, g, 40, false);
+                    // a marker above the spot, so it can be found when the floor is crowded or far away
+                    if (G.Dist(me.pos, p.Value) > 0.6f)
+                        Label(p.Value, 2.4f + 0.15f * Mathf.Sin(sim.t * 5f), "▼", "#7dff9a", 6f, bill);
                 }
+            }
+
+            // ---- where the player missed (until the run ends) ----
+            foreach (var (fp, ft) in sim.playerFailSpots)
+            {
+                float age = sim.t - ft;
+                Color32 xc = Rgba(255, 70, 70, age < 4 ? 0.95f : 0.5f);
+                const float s = 0.55f;
+                topBuf.Line(fp + G.V(-s, -s), fp + G.V(s, s), 0.16f, xc, false);
+                topBuf.Line(fp + G.V(-s, s), fp + G.V(s, -s), 0.16f, xc, false);
+                topBuf.Ring(fp, 0.85f, 0.97f, xc, 28, false);
             }
 
             // ---- actors: fail flash and status badges ----

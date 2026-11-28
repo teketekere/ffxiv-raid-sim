@@ -168,6 +168,8 @@ namespace ffxivsim.Practice
         public List<CastInfo> casts = new List<CastInfo>();
         public readonly List<LogEntry> log = new List<LogEntry>();
         public readonly List<(float t, string msg)> banners = new List<(float, string)>();
+        /// <summary>Where the player stood at each of their misses (drawn on the floor until the run ends).</summary>
+        public readonly List<(Vec pos, float t)> playerFailSpots = new List<(Vec, float)>();
         public float raidFlash = -99;
         public string phase = "";
         public float endTime;
@@ -293,6 +295,7 @@ namespace ffxivsim.Practice
             {
                 log.Add(new LogEntry { t = t, msg = $"あなた({a.role}): {msg}", kind = LogKind.PlayerFail });
                 banners.Add((t, msg));
+                playerFailSpots.Add((a.pos, t));
                 onPlayerFail?.Invoke(msg);
             }
             else

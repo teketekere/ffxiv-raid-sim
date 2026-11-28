@@ -35,6 +35,7 @@ namespace ffxivsim.Practice
         public static PracticeRunner Instance { get; private set; }
         public static KeyCode RetryKey { get; private set; } = KeyCode.R;
         public static string RetryKeyLabel => RetryKey.ToString();
+        public static KeyCode AntiKbKey { get; private set; } = KeyCode.T;
 
         public PracticeFight Fight { get; private set; }
         public Sim Sim => sim;
@@ -94,7 +95,8 @@ namespace ffxivsim.Practice
             origBounds = ft.arenaBounds;
             ft.onPlay.AddListener(OnPlay);
             ft.onReset.AddListener(OnReset);
-            RetryKey = PickRetryKey();
+            RetryKey = PickKey(KeyCode.F5, KeyCode.R, KeyCode.F5, KeyCode.F6);
+            AntiKbKey = PickKey(KeyCode.F7, KeyCode.T, KeyCode.G, KeyCode.F7);
 
             var viewGo = new GameObject("[ffxivsim] PracticeView");
             view = viewGo.AddComponent<PracticeRenderer>();
@@ -146,12 +148,26 @@ namespace ffxivsim.Practice
             return center.y;
         }
 
-        static KeyCode PickRetryKey()
+        /// <summary>First candidate key raidsim has not bound (without modifiers).</summary>
+        static KeyCode PickKey(KeyCode fallback, params KeyCode[] candidates)
         {
             bool used(KeyCode k) => KeyBind.Keys != null && KeyBind.Keys.Values.Any(b => b != null && b.keyCode == k && !b.alt && !b.control && !b.shift);
-            foreach (var k in new[] { KeyCode.R, KeyCode.F5, KeyCode.F6 })
+            foreach (var k in candidates)
                 if (!used(k)) return k;
-            return KeyCode.F5;
+            return fallback;
+        }
+
+        // ---- anti-knockback (アムレン / 堅実魔): browser version's "1" key ----
+        public const float AntiKbDuration = 6f, AntiKbRecast = 120f;
+        float antiKbReadyAt = -999f;
+        public float AntiKbCooldown => sim == null ? 0 : Mathf.Max(0, antiKbReadyAt - sim.t);
+
+        public void UseAntiKb()
+        {
+            if (sim == null || Ended || AntiKbCooldown > 0) return;
+            sim.Player.markers["antikb"] = sim.t + AntiKbDuration;
+            antiKbReadyAt = sim.t + AntiKbRecast;
+            Chat($"<color=#7dff9a>アムレン / 堅実魔: {AntiKbDuration:0} 秒間ノックバック無効</color>");
         }
 
         // ---- roles ----
@@ -221,6 +237,7 @@ namespace ffxivsim.Practice
             seenLog = 0;
             regenAcc = 0;
             haveAutoPos = false;
+            antiKbReadyAt = -999f;
             for (int i = 0; i < 8; i++) seenFails[i] = 0;
             hud.HideResult();
 
@@ -315,10 +332,12 @@ namespace ffxivsim.Practice
 
         void HandleKeys()
         {
-            if (!Input.GetKeyDown(RetryKey)) return;
+            bool retry = Input.GetKeyDown(RetryKey), kb = Input.GetKeyDown(AntiKbKey);
+            if (!retry && !kb) return;
             GameObject sel = EventSystem.current != null ? EventSystem.current.currentSelectedGameObject : null;
             if (sel != null && sel.GetComponentInParent<TMP_InputField>() != null) return;
-            Retry();
+            if (retry) Retry();
+            else UseAntiKb();
         }
 
         void PushPlans()

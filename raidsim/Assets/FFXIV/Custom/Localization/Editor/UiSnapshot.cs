@@ -1,5 +1,5 @@
 // Batch: Unity.exe -batchmode -projectPath <raidsim> -executeMethod ffxivsim.Localization.EditorTools.UiSnapshot.Run -snapshotScene <scene path> -snapshotOut <dir>
-//        [-snapshotPractice "mm:9,gc:14"]  (practice drill id : seconds into the drill)
+//        [-snapshotPractice "mm:9,gc:14:m"]  (practice drill id : seconds into the drill [: m = player stands still])
 // (no -quit; the runner exits the editor when done)
 using UnityEditor;
 using UnityEditor.SceneManagement;

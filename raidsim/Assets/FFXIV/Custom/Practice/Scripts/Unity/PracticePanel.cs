@@ -16,8 +16,9 @@ namespace ffxivsim.Practice
         readonly RectTransform root, body;
         readonly TextMeshProUGUI status;
         readonly TMP_Dropdown drill, role;
-        readonly Button startBtn, pauseBtn;
-        readonly TextMeshProUGUI pauseLabel, collapseLabel;
+        const float Height = 366;
+        readonly Button startBtn, pauseBtn, kbBtn;
+        readonly TextMeshProUGUI pauseLabel, collapseLabel, kbLabel;
         bool collapsed;
 
         public PracticePanel(Transform canvas, PracticeRunner runner)
@@ -27,7 +28,7 @@ namespace ffxivsim.Practice
 
             var bgImg = UiKit.Img("PracticePanel", canvas, UiKit.PanelBg);
             bgImg.gameObject.AddComponent<Outline>().effectColor = new Color(UiKit.Border.r, UiKit.Border.g, UiKit.Border.b, 0.8f);
-            root = bgImg.rectTransform.Place(0, 1, new Vector2(104, -470), new Vector2(380, 352));
+            root = bgImg.rectTransform.Place(0, 1, new Vector2(104, -470), new Vector2(380, Height));
 
             var title = UiKit.Text("Title", root, fight.name.Replace("討滅戦", "") + " ギミック練習", 21, UiKit.Accent);
             title.rectTransform.Place(0, 1, new Vector2(12, -8), new Vector2(320, 28));
@@ -67,15 +68,20 @@ namespace ffxivsim.Practice
             ((RectTransform)pauseBtn.transform).Place(0, 1, new Vector2(236, -224), new Vector2(132, 36));
             pauseLabel = pauseBtn.GetComponentInChildren<TextMeshProUGUI>();
 
-            var help = UiKit.Text("Help", body, "移動・カメラ・速度は raidsim の操作のまま\n上の「開始」「リセット」ボタンでも動きます", 14, UiKit.Muted);
-            help.rectTransform.Place(0, 1, new Vector2(12, -268), new Vector2(356, 40));
+            // アムレン / 堅実魔 (ノックバック無効 6 秒、リキャスト 120 秒)
+            kbBtn = UiKit.Button("AntiKb", body, "", runner.UseAntiKb, 17);
+            ((RectTransform)kbBtn.transform).Place(0, 1, new Vector2(12, -268), new Vector2(356, 32));
+            kbLabel = kbBtn.GetComponentInChildren<TextMeshProUGUI>();
+
+            var help = UiKit.Text("Help", body, "移動・カメラ・速度は raidsim の操作のまま", 14, UiKit.Muted);
+            help.rectTransform.Place(0, 1, new Vector2(12, -306), new Vector2(356, 20));
         }
 
         void ToggleCollapse()
         {
             collapsed = !collapsed;
             body.gameObject.SetActive(!collapsed);
-            root.sizeDelta = new Vector2(root.sizeDelta.x, collapsed ? 42 : 352);
+            root.sizeDelta = new Vector2(root.sizeDelta.x, collapsed ? 42 : Height);
             collapseLabel.text = collapsed ? "＋" : "－";
         }
 
@@ -93,6 +99,10 @@ namespace ffxivsim.Practice
             pauseBtn.interactable = sim != null && !runner.Ended;
             string p = runner.Paused ? "再開" : "一時停止";
             if (pauseLabel.text != p) pauseLabel.text = p;
+            float cd = runner.AntiKbCooldown;
+            kbBtn.interactable = sim != null && !runner.Ended && cd <= 0;
+            string kb = cd > 0 ? $"アムレン / 堅実魔 (あと {Mathf.CeilToInt(cd)} 秒)" : $"アムレン / 堅実魔 ({PracticeRunner.AntiKbKey})  ノックバック無効";
+            if (kbLabel.text != kb) kbLabel.text = kb;
 
             string s;
             if (sim == null) s = "待機中 — 開始で練習スタート";

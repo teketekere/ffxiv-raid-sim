@@ -22,6 +22,8 @@ namespace ffxivsim.Practice.EditorTools
         public string bossName;
         public Vec bossPos;
         public float bossYaw = 180f;
+        /// <summary>Scale of the stand-in boss (Brute Justice is big; a boss in the middle hides the floor).</summary>
+        public float bossScale = 1f;
         public string timelineName, timelineAbbreviation;
         public bool isCircle;
         /// <summary>circle: x = radius; square: x / z half sizes.</summary>
@@ -85,6 +87,7 @@ namespace ffxivsim.Practice.EditorTools
             boss.characterLevel = 100;
             boss.transform.position = new Vector3(ft.arenaOffset.x + spec.bossPos.x, boss.transform.position.y, ft.arenaOffset.z - spec.bossPos.y);
             boss.transform.rotation = Quaternion.Euler(0f, spec.bossYaw, 0f);
+            boss.transform.localScale *= spec.bossScale;
             EditorUtility.SetDirty(boss);
 
             if (ft.enemyList != null)

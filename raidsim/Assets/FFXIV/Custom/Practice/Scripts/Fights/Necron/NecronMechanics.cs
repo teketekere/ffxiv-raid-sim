@@ -416,14 +416,16 @@ namespace ffxivsim.Practice.Necron
         /// 青の二重波 (4人頭割り×2) / 四重波 (ペア頭割り×4)。
         /// 詠唱完了で、予約した青き魂の範囲 + ボスから対象への扇頭割り。
         /// </summary>
-        public static void Blight(Sim sim, float start, float end, int kind, Reap p, string name = null, bool noPlan = false, float? reapAt = null)
+        public static void Blight(Sim sim, float start, float end, int kind, Reap p, string name = null, bool noPlan = false, float? reapAt = null, float? planAt = null)
         {
             name = name ?? (kind == 2 ? "青の二重波" : "青の四重波");
             sim.Cast(name, start, end);
             Role[][] groups = kind == 2 ? new[] { LP_W, LP_E } : PAIRS;
             var targets = groups.Select(g => Rng.Pick(g)).ToList();
             foreach (var t in targets) sim.Mark(t, kind == 2 ? "blight2" : "blight4", start, end);
-            if (!noPlan) sim.At(start + 0.3f, () => sim.PlanAll(r => ReapSpot(r, p, kind)));
+            // 立ち位置は青き魂の予約とロールだけで決まる。直前のギミックが終わっていれば planAt から先に向かう
+            // (raidsim のキャラは秒速 5.5 なので、詠唱開始からでは対角から間に合わないことがある)
+            if (!noPlan) sim.At(planAt ?? start + 0.3f, () => sim.PlanAll(r => ReapSpot(r, p, kind)));
             float rAt = reapAt ?? end;
             if (rAt == end)
                 foreach (var s in ReapShapes(p)) sim.Aoe(s, end - 1.2f, end, $"青き魂({Jp(p)})");

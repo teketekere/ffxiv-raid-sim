@@ -21,12 +21,12 @@ namespace ffxivsim.Practice.Necron
             M.Raidwide(sim, "暗気流", t(40), t(43));
             M.MementoMori(sim, t(46), t(51), t(54), t(59));
             var r1 = M.SoulReaping(sim, t(65), t(69), t(77));
-            M.Blight(sim, t(72), t(77), 4, r1);
+            M.Blight(sim, t(72), t(77), 4, r1, planAt: t(69));
             var r2 = M.SoulReaping(sim, t(80), t(84), t(123));
             var fod = M.FearOfDeath(sim, t(87), t(92), handsUntil: t(105));
             M.GuidingWingsOnHands(sim, fod, t(98), t(101));
             M.BlueShockwave(sim, t(106), t(111));
-            M.Blight(sim, t(118), t(123), 4, r2);
+            M.Blight(sim, t(118), t(123), 4, r2, planAt: t(114.3f)); // 青の衝撃の2発目 (t 114) の直後から
             return M.GrandCross(sim, t(149));
         }
 
@@ -52,7 +52,7 @@ namespace ffxivsim.Practice.Necron
             M.CircleOfLives(sim, t(410), 1);
             // 3個目のドーナツ中に青き魂 → ドーナツの後に頭割り (game8 のTLは二重、Lucrezia 氏の動画は四重 → ランダム扱い)
             var r = M.SoulReaping(sim, t(431), t(435), t(449));
-            M.Blight(sim, t(444), t(449), Rng.Pick(2, 4), r);
+            M.Blight(sim, t(444), t(449), Rng.Pick(2, 4), r, planAt: t(440.2f)); // 最後のドーナツ (t 440) の直後から
             M.MassMacabre(sim, t(459));
             M.ColdGrip(sim, t(486), t(491));
             M.Raidwide(sim, "暗気流", t(493), t(496));
@@ -80,20 +80,20 @@ namespace ffxivsim.Practice.Necron
             new Drill("fod", "前半", "死の恐怖 (沼と手の誘導)", s => M.FearOfDeath(s, L, L + 5)),
             new Drill("grip", "前半", "暗き死の腕", s => M.ColdGrip(s, L, L + 5)),
             new Drill("mm", "前半", "メメント・モリ + 闇の一撃", s => M.MementoMori(s, L, L + 5, L + 8, L + 13)),
-            new Drill("reap", "前半", "青き魂 + 二重波/四重波", s => { var p = M.SoulReaping(s, L, L + 4, L + 12); M.Blight(s, L + 7, L + 12, Rng.Pick(2, 4), p); }),
+            new Drill("reap", "前半", "青き魂 + 二重波/四重波", s => { var p = M.SoulReaping(s, L, L + 4, L + 12); M.Blight(s, L + 7, L + 12, Rng.Pick(2, 4), p, planAt: L + 4); }),
             new Drill("fodw", "前半", "死の恐怖 + 導きの翼 → 青の衝撃 → 保存した青き魂", s =>
             {
                 var p = M.SoulReaping(s, L, L + 4, L + 43);
                 var fod = M.FearOfDeath(s, L + 7, L + 12, handsUntil: L + 25);
                 M.GuidingWingsOnHands(s, fod, L + 18, L + 21);
                 M.BlueShockwave(s, L + 26, L + 31);
-                M.Blight(s, L + 38, L + 43, 4, p);
+                M.Blight(s, L + 38, L + 43, 4, p, planAt: L + 34.3f); // 青の衝撃の2発目の直後から
             }),
             new Drill("gc", "前半", "グランドクロス", s => M.GrandCross(s, L)),
 
             new Drill("specter", "後半", "闇の巨腕 + 導きの翼 + 暗き死の腕", s => { M.SpecterWings(s, L, L + 5, L + 9, L + 12); M.ColdGrip(s, L + 15, L + 20, planDelay: 2.1f); }),
             new Drill("relentless", "後半", "連なる青き魂 + 魂の輪転", s => M.RelentlessReaping(s, L, L + 8, L + 14, Rng.Pick(2, 4))),
-            new Drill("circle1", "後半", "青の輪波 1回目 (ドーナツ5回 + 青き魂)", s => { M.CircleOfLives(s, L, 1); var p = M.SoulReaping(s, L + 21, L + 25, L + 39); M.Blight(s, L + 34, L + 39, Rng.Pick(2, 4), p); }),
+            new Drill("circle1", "後半", "青の輪波 1回目 (ドーナツ5回 + 青き魂)", s => { M.CircleOfLives(s, L, 1); var p = M.SoulReaping(s, L + 21, L + 25, L + 39); M.Blight(s, L + 34, L + 39, Rng.Pick(2, 4), p, planAt: L + 30.2f); }),
             new Drill("macabre", "後半", "集団恐慌 (塔 4→2→3→3)", s => M.MassMacabre(s, L)),
             new Drill("circle2", "後半", "青の輪波 2回目 (ドーナツ4回 + 巨腕)", s => M.CircleOfLives(s, L, 2)),
         };

@@ -1,5 +1,6 @@
 // Builds the 極エヌオー (Enuo EX) practice scene (A8S Gavel scene turned into a round
-// arena of radius 20, Brute Justice stands in for Enuo in the middle).
+// arena of radius 20, Brute Justice stands in for Enuo in the middle, scaled down so the
+// floor around it stays readable).
 // See Custom/Practice/Editor/PracticeSceneBuilder.cs.
 // Menu: Tools > Enuo EX > Build Practice Scene
 // Batch: Unity.exe -batchmode -quit -projectPath <raidsim> -executeMethod ffxivsim.EnuoEX.EditorTools.EnuoSceneBuilder.Build
@@ -19,6 +20,7 @@ namespace ffxivsim.EnuoEX.EditorTools
             bossName = "Enuo",
             bossPos = G.Zero,
             bossYaw = 180f,
+            bossScale = 0.6f,
             timelineName = "Enuo EX",
             timelineAbbreviation = "ENUEX",
             isCircle = true,
