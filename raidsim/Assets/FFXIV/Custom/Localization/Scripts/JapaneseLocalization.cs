@@ -70,22 +70,39 @@ namespace ffxivsim.Localization
 
         // ---- font ----
 
-        void LoadFont()
+        void LoadFont() => jpFont = EnsureFont();
+
+        static TMP_FontAsset sharedFont;
+
+        /// <summary>
+        /// Registers Noto Sans JP as a global TMP fallback (once). Also used by the practice UI,
+        /// which needs Japanese glyphs even when the upstream UI stays English.
+        /// </summary>
+        public static TMP_FontAsset EnsureFont()
         {
-            Font font = Resources.Load<Font>(FontResource);
-            if (font == null)
+            if (sharedFont == null)
             {
-                Debug.LogError($"[JapaneseLocalization] Font '{FontResource}' not found");
-                return;
+                Font font = Resources.Load<Font>(FontResource);
+                if (font == null)
+                {
+                    Debug.LogError($"[JapaneseLocalization] Font '{FontResource}' not found");
+                    return null;
+                }
+                sharedFont = TMP_FontAsset.CreateFontAsset(font, 90, 9, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, true);
+                sharedFont.name = "NotoSansJP-Regular (ffxivsim runtime)";
+                Application.quitting += () =>
+                {
+                    if (TMP_Settings.fallbackFontAssets != null)
+                        TMP_Settings.fallbackFontAssets.Remove(sharedFont);
+                };
             }
-            jpFont = TMP_FontAsset.CreateFontAsset(font, 90, 9, UnityEngine.TextCore.LowLevel.GlyphRenderMode.SDFAA, 2048, 2048, AtlasPopulationMode.Dynamic, true);
-            jpFont.name = "NotoSansJP-Regular (ffxivsim runtime)";
             // TMP_Settings is an upstream asset: only change it in memory and undo on quit / exit play mode.
             List<TMP_FontAsset> fallbacks = TMP_Settings.fallbackFontAssets;
             if (fallbacks == null)
                 TMP_Settings.fallbackFontAssets = fallbacks = new List<TMP_FontAsset>();
-            if (!fallbacks.Contains(jpFont))
-                fallbacks.Add(jpFont);
+            if (!fallbacks.Contains(sharedFont))
+                fallbacks.Add(sharedFont);
+            return sharedFont;
         }
 
         void RemoveFallback()

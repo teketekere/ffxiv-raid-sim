@@ -2003,9 +2003,9 @@ MonoBehaviour:
   characterSnapshotControllerParent: {fileID: 0}
   botNodeParent: {fileID: 31695290}
   arenaOffset: {x: 0, y: 0, z: 0}
-  arenaBounds: {x: 15, y: 0, z: 15}
+  arenaBounds: {x: 14.5, y: 0, z: 14.5}
   isCircle: 0
-  timelineName: 'Necron EX: Memento Mori (trial)'
+  timelineName: Necron EX
   timelineAbbreviation: NECEX
   timelineLevel: 100
   timelinePlayerHealth: 10000
@@ -2092,39 +2092,10 @@ MonoBehaviour:
   - {fileID: 824171318}
   - {fileID: 1822983725}
   events:
-  - name: Lead-in
-    time: 2
+  - name: Practice
+    time: 3600
     randomEventPools: []
     characterEvents: []
-  - name: Memento Mori
-    time: 20
-    randomEventPools: []
-    characterEvents:
-    - name: Memento Mori
-      id: 0
-      character: {fileID: 0}
-      actions: {fileID: 0}
-      targets: {fileID: 0}
-      controller: {fileID: 0}
-      bossController: {fileID: 0}
-      giveBuffs: []
-      giveDebuffs: []
-      performCharacterActions: []
-      target: {fileID: 0}
-      botTimeline: {fileID: 0}
-      moveToTarget: 0
-      faceTarget: 0
-      teleport: 0
-      pickRandomCharacterAction: 0
-      pickRandomTarget: 0
-      performHiddenAction: 0
-      randomEventPoolId: 0
-      triggerMechanics:
-      - {fileID: 1100537120}
-      onEvent:
-        m_PersistentCalls:
-          m_Calls: []
-      randomChecks: []
   m_randomEventResults: []
   executedMechanics: []
   jon: 0
@@ -13794,7 +13765,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1921793861715623836, guid: 331656688f35ac042ba5c4c3b1e8aee5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -11.85
       objectReference: {fileID: 0}
     - target: {fileID: 1921793861715623836, guid: 331656688f35ac042ba5c4c3b1e8aee5, type: 3}
       propertyPath: m_LocalPosition.y
@@ -13802,7 +13773,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1921793861715623836, guid: 331656688f35ac042ba5c4c3b1e8aee5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 0.000009536743
       objectReference: {fileID: 0}
     - target: {fileID: 1921793861715623836, guid: 331656688f35ac042ba5c4c3b1e8aee5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -19131,6 +19102,56 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 6929256382150867876, guid: 2138163e7df84cb469e02f6fe9f9fc97, type: 3}
   m_PrefabInstance: {fileID: 578892081}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &586053814
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 586053816}
+  - component: {fileID: 586053815}
+  m_Layer: 0
+  m_Name: '[ffxivsim] Practice'
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &586053815
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586053814}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca0b296c384884745a1b24dc578b8144, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ffxivsim.Practice.PracticeRunner
+  fightId: necron
+  boss: {fileID: 1235478971}
+  spotSelector: {fileID: 485164200}
+  missDamage: 0.3
+  regenPerSecond: 0.03
+  log: 0
+--- !u!4 &586053816
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 586053814}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &590675857
 GameObject:
   m_ObjectHideFlags: 0
@@ -25211,8 +25232,7 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1100537119}
+  m_Children: []
   m_Father: {fileID: 80726554}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &863521935
@@ -31020,77 +31040,6 @@ MonoBehaviour:
   sectorPriorities: []
   groupPriorities: 
   allowedRoles: 
---- !u!1 &1100537118
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1100537119}
-  - component: {fileID: 1100537120}
-  m_Layer: 0
-  m_Name: NecronMementoMori
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1100537119
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1100537118}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 861886907}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1100537120
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1100537118}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 580fe64265de99245aba15b109415d6b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::ffxivsim.NecronEX.NecronMementoMoriMechanic
-  mechanicEnabled: 1
-  mechanicName: NecronEX_MementoMori
-  onlyTriggerOnce: 0
-  global: 0
-  log: 0
-  boss: {fileID: 1235478971}
-  spotSelector: {fileID: 485164200}
-  lineAoePrefab: {fileID: 7344027379633227572, guid: d354b4f15c87ab44b97abbd9f16ebd1c, type: 3}
-  prefabBaseWidth: 5.4
-  prefabBaseLength: 22
-  halfWidth: 15
-  halfHeight: 15
-  castTime: 5
-  smiteStart: 8
-  smiteEnd: 13
-  laneHalfWidth: 5
-  handWidth: 6
-  handRows:
-  - -12
-  - -6
-  - 0
-  - 6
-  - 12
-  forceLightSide: 0
-  forceLightSlot: -1
-  botsIgnoreMechanic: 0
-  botsSkipAdjust: 0
 --- !u!4 &1102649226 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 113801657314259943, guid: 1c158e3a1c7179f41823bc39dcde1f6f, type: 3}
@@ -34733,7 +34682,7 @@ Transform:
   m_GameObject: {fileID: 1235478969}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: 1, z: -0, w: -0.00000004371139}
-  m_LocalPosition: {x: 0, y: 0, z: 15}
+  m_LocalPosition: {x: 0, y: 0, z: 17.5}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -37985,7 +37934,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5730935057345080048, guid: e063a508737d74946a6724a2a33ac316, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 0.000011444092
       objectReference: {fileID: 0}
     - target: {fileID: 5730935057345080048, guid: e063a508737d74946a6724a2a33ac316, type: 3}
       propertyPath: m_LocalPosition.y
@@ -37993,7 +37942,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5730935057345080048, guid: e063a508737d74946a6724a2a33ac316, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: 14.25
       objectReference: {fileID: 0}
     - target: {fileID: 5730935057345080048, guid: e063a508737d74946a6724a2a33ac316, type: 3}
       propertyPath: m_LocalRotation.w
@@ -38238,7 +38187,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8724796603324697321, guid: aa37c6d96eeb4484ab3e108d4f4df768, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: 12.75
       objectReference: {fileID: 0}
     - target: {fileID: 8724796603324697321, guid: aa37c6d96eeb4484ab3e108d4f4df768, type: 3}
       propertyPath: m_LocalPosition.y
@@ -38246,7 +38195,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8724796603324697321, guid: aa37c6d96eeb4484ab3e108d4f4df768, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -0.0000104904175
       objectReference: {fileID: 0}
     - target: {fileID: 8724796603324697321, guid: aa37c6d96eeb4484ab3e108d4f4df768, type: 3}
       propertyPath: m_LocalRotation.w
@@ -44865,7 +44814,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1776673688848601368, guid: d24d600ac975701489722fcd2c242c04, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0
+      value: -0.000011444092
       objectReference: {fileID: 0}
     - target: {fileID: 1776673688848601368, guid: d24d600ac975701489722fcd2c242c04, type: 3}
       propertyPath: m_LocalPosition.y
@@ -44873,7 +44822,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1776673688848601368, guid: d24d600ac975701489722fcd2c242c04, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 0
+      value: -14.25
       objectReference: {fileID: 0}
     - target: {fileID: 1776673688848601368, guid: d24d600ac975701489722fcd2c242c04, type: 3}
       propertyPath: m_LocalRotation.w
@@ -64505,3 +64454,4 @@ SceneRoots:
   - {fileID: 1060614156}
   - {fileID: 100303250}
   - {fileID: 1911854985}
+  - {fileID: 586053816}

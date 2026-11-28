@@ -16,6 +16,8 @@ namespace ffxivsim.Localization
     public class UiSnapshotRunner : MonoBehaviour
     {
         public string outputDir;
+        /// <summary>Optional practice shots: "drill:seconds,drill:seconds" (e.g. "mm:9,gc:14").</summary>
+        public string practiceShots = "";
         string request;
 
         IEnumerator Start()
@@ -23,6 +25,28 @@ namespace ffxivsim.Localization
             Directory.CreateDirectory(outputDir);
             yield return new WaitForSecondsRealtime(5f);
             yield return Shot("01_fight");
+
+            var runner = ffxivsim.Practice.PracticeRunner.Instance;
+            if (runner != null && !string.IsNullOrEmpty(practiceShots))
+            {
+                runner.Hint = true;
+                runner.Autopilot = true;
+                runner.StopOnFail = false;
+                foreach (string spec in practiceShots.Split(','))
+                {
+                    string[] kv = spec.Split(':');
+                    float at = kv.Length > 1 ? float.Parse(kv[1], System.Globalization.CultureInfo.InvariantCulture) : 8f;
+                    runner.DrillId = kv[0];
+                    runner.Retry();
+                    float waited = 0;
+                    while ((runner.Sim == null || runner.Sim.t < at) && waited < at + 20)
+                    {
+                        waited += Time.unscaledDeltaTime;
+                        yield return null;
+                    }
+                    yield return Shot($"03_{kv[0]}_{at:0.#}");
+                }
+            }
 
             ConfigMenu config = FindFirstObjectByType<ConfigMenu>(FindObjectsInactive.Include);
             if (config != null)

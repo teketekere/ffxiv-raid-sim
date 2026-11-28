@@ -82,7 +82,7 @@ re:Melee (\d)	メレー$1
 re:Ranged (\d)	レンジ$1
 
 # タイムライン名
-Necron EX: Memento Mori (trial)	極永遠の闇: メメント・モリ (試作)
+Necron EX	極永遠の闇討滅戦
 
 # ---------- メインバー・各メニュー ----------
 Actions & Traits	アクション＆トレイト
@@ -226,3 +226,14 @@ Connection to the Asset Bundle server was lost.<br>The server is most likely dow
 
 # ---------- 名前の置き換え (部分一致) ----------
 sub:Necron	永遠の闇
+
+# ---------- 戦闘選択 (ギミック名は英語のまま、コンテンツ名だけ日本語に) ----------
+A8S: Gavel (BLU)	律動編零式4層: Gavel (青魔)
+O12S P2: Hello World 1 (BLU)	アルファ編零式4層 P2: Hello World 1 (青魔)
+O12S P2: Hello World 2 (BLU)	アルファ編零式4層 P2: Hello World 2 (青魔)
+re:M(\d+)S( P\d+)?: (.+)	零式$1層$2: $3
+re:CODC: (.+)	滅暗闇の雲: $1
+re:UCOB (P\d+): (.+)	絶バハムート $1: $2
+re:UWU (P\d+): (.+)	絶アルテマ $1: $2
+re:DSR (P\d+): (.+)	絶竜詩 $1: $2
+re:FRU (P\d+): (.+)	絶エデン $1: $2

@@ -1,19 +1,19 @@
-// Builds the Necron EX Memento Mori trial scene from the A8S Gavel scene (square arena, 8 players with SpotSelector, UI).
-// Menu: Tools > Necron EX > Build Memento Mori Scene
-// Batch: Unity.exe -batchmode -quit -projectPath <raidsim> -executeMethod ffxivsim.NecronEX.EditorTools.NecronSceneBuilder.BuildMementoMori
+// Builds the 極永遠の闇 (Necron EX) practice scene from the A8S Gavel scene
+// (square arena, 8 players with SpotSelector, full UI). The fight itself is driven by
+// Custom/Practice (a port of the browser practice tool), so the scene only needs the
+// arena, the party, the boss and a PracticeRunner.
+// Menu: Tools > Necron EX > Build Practice Scene
+// Batch: Unity.exe -batchmode -quit -projectPath <raidsim> -executeMethod ffxivsim.NecronEX.EditorTools.NecronSceneBuilder.Build
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
-using UnityEngine.Events;
 using TMPro;
-using dev.susybaka.raidsim.Actions;
 using dev.susybaka.raidsim.Bots;
 using dev.susybaka.raidsim.Characters;
 using dev.susybaka.raidsim.Core;
-using dev.susybaka.raidsim.Mechanics;
-using dev.susybaka.raidsim.StatusEffects;
 using dev.susybaka.raidsim.UI;
+using ffxivsim.Practice;
 using static dev.susybaka.raidsim.Core.FightTimeline;
 
 namespace ffxivsim.NecronEX.EditorTools
@@ -22,20 +22,14 @@ namespace ffxivsim.NecronEX.EditorTools
     {
         const string Root = "Assets/FFXIV/Fights/NecronEX";
         const string SourceScene = "Assets/FFXIV/Fights/A8S/Scenes/gavel.unity";
-        const string TargetScene = Root + "/Scenes/memento_mori.unity";
-        const string SourceLine = "Assets/FFXIV/Fights/M8S/Mechanics/AOE_WealOfStoneLine.prefab";
-        const string TargetLine = Root + "/Mechanics/AOE_NecronLine.prefab";
         const string BossName = "Boss_Brute_Justice";
 
-        [MenuItem("Tools/Necron EX/Build Memento Mori Scene")]
-        public static void BuildMementoMori()
+        static string TargetScene => Practice.Necron.NecronFight.Def.scenePath;
+
+        [MenuItem("Tools/Necron EX/Build Practice Scene")]
+        public static void Build()
         {
             EnsureFolder(Root + "/Scenes");
-            EnsureFolder(Root + "/Mechanics");
-
-            if (AssetDatabase.LoadAssetAtPath<GameObject>(TargetLine) == null && !AssetDatabase.CopyAsset(SourceLine, TargetLine))
-                throw new System.Exception($"Could not copy {SourceLine}");
-            GameObject linePrefab = AssetDatabase.LoadAssetAtPath<GameObject>(TargetLine);
 
             if (AssetDatabase.LoadAssetAtPath<SceneAsset>(TargetScene) != null)
             {
@@ -51,14 +45,11 @@ namespace ffxivsim.NecronEX.EditorTools
             if (ft == null)
                 throw new System.Exception("FightTimeline not found in copied scene");
 
-            // 1) Strip the CODC fight logic: mechanic objects and all bot waypoints.
+            // 1) Strip the A8S fight logic: mechanic objects and all bot waypoints.
             Transform fightMechanics = ft.transform.Find("FightMechanics");
             if (fightMechanics != null)
                 for (int i = fightMechanics.childCount - 1; i >= 0; i--)
                     Object.DestroyImmediate(fightMechanics.GetChild(i).gameObject);
-            else
-                fightMechanics = new GameObject("FightMechanics").transform;
-            fightMechanics.SetParent(ft.transform, false);
 
             foreach (BotTimeline bt in Object.FindObjectsByType<BotTimeline>(FindObjectsInactive.Include, FindObjectsSortMode.None))
             {
@@ -85,7 +76,8 @@ namespace ffxivsim.NecronEX.EditorTools
                 throw new System.Exception("Boss not found");
             boss.characterName = "Necron";
             boss.characterLevel = 100;
-            boss.transform.position = ft.arenaOffset + new Vector3(0f, boss.transform.position.y - ft.arenaOffset.y, 15f);
+            Vec bossPos = Practice.Necron.S.BOSS;
+            boss.transform.position = new Vector3(ft.arenaOffset.x + bossPos.x, boss.transform.position.y, ft.arenaOffset.z - bossPos.y);
             boss.transform.rotation = Quaternion.Euler(0f, 180f, 0f);
             EditorUtility.SetDirty(boss);
 
@@ -95,14 +87,27 @@ namespace ffxivsim.NecronEX.EditorTools
                 EditorUtility.SetDirty(ft.enemyList);
             }
 
-            // 3) Arena: 30x30 square.
-            ft.timelineName = "Necron EX: Memento Mori (trial)";
+            // 3) Arena: 30x30 square (the walls sit 0.5 y inside, like the browser version).
+            ft.timelineName = "Necron EX";
             ft.timelineAbbreviation = "NECEX";
             ft.isCircle = false;
-            ft.arenaBounds = new Vector3(15f, 0f, 15f);
+            ft.arenaBounds = new Vector3(14.5f, 0f, 14.5f);
             ft.timelineLevel = 100;
 
-            // 3b) UI: drop the A8S-only selectors, relabel the spot selector to roles, rename the boss plate.
+            // 3b) Field markers A-D: move raidsim's own markers to the Necron spots (minimap follows).
+            var wm = new Dictionary<string, Vec>
+            {
+                ["A"] = Practice.Necron.S.WM_A, ["B"] = Practice.Necron.S.WM_B,
+                ["C"] = Practice.Necron.S.WM_C, ["D"] = Practice.Necron.S.WM_D,
+            };
+            foreach (var kv in wm)
+                foreach (GameObject g in FindAllByName("Waymark_" + kv.Key))
+                {
+                    g.transform.position = new Vector3(ft.arenaOffset.x + kv.Value.x, g.transform.position.y, ft.arenaOffset.z - kv.Value.y);
+                    EditorUtility.SetDirty(g.transform);
+                }
+
+            // 3c) UI: drop the A8S-only selectors, relabel the spot selector to roles, rename the boss plate.
             foreach (string n in new[] { "RegulatorLabel", "RegulatorSelection", "DebuffLabel", "DebuffSelection" })
                 foreach (GameObject g in FindAllByName(n))
                     g.SetActive(false);
@@ -128,39 +133,23 @@ namespace ffxivsim.NecronEX.EditorTools
                     EditorUtility.SetDirty(t);
                 }
 
-            // 4) The code-driven mechanic.
-            var go = new GameObject("NecronMementoMori");
-            go.transform.SetParent(fightMechanics, false);
-            var mech = go.AddComponent<NecronMementoMoriMechanic>();
-            mech.mechanicName = "NecronEX_MementoMori";
-            mech.boss = boss;
-            mech.spotSelector = Object.FindFirstObjectByType<SpotSelector>(FindObjectsInactive.Include);
-            mech.lineAoePrefab = linePrefab;
-            if (mech.spotSelector != null)
-            {
-                mech.spotSelector.aoz = false;   // A8S names bots "BLU n"; use the normal bot-name setting instead
-                EditorUtility.SetDirty(mech.spotSelector);
-            }
-            if (mech.spotSelector == null)
-                Debug.LogWarning("[NecronSceneBuilder] SpotSelector not found; bots will not move.");
+            SpotSelector spots = Object.FindFirstObjectByType<SpotSelector>(FindObjectsInactive.Include);
+            if (spots == null)
+                throw new System.Exception("SpotSelector not found");
+            spots.aoz = false;   // A8S names bots "BLU n"; use the normal bot-name setting instead
+            EditorUtility.SetDirty(spots);
 
-            // 5) Timeline: 2 s lead-in, then Memento Mori, then a long tail.
+            // 4) The practice runner (all mechanics are code-driven).
+            var go = new GameObject("[ffxivsim] Practice");
+            var runner = go.AddComponent<PracticeRunner>();
+            runner.fightId = Practice.Necron.NecronFight.Def.id;
+            runner.boss = boss;
+            runner.spotSelector = spots;
+
+            // 5) Timeline: one long event so raidsim keeps "playing" (UI locked) until リセット.
             ft.events = new List<TimelineEvent>
             {
-                new TimelineEvent("Lead-in", 2f, new List<RandomEventPool>(), new List<TimelineCharacterEvent>()),
-                new TimelineEvent("Memento Mori", 20f, new List<RandomEventPool>(), new List<TimelineCharacterEvent>
-                {
-                    new TimelineCharacterEvent
-                    {
-                        name = "Memento Mori",
-                        giveBuffs = new StatusEffectData[0],
-                        giveDebuffs = new StatusEffectData[0],
-                        performCharacterActions = new CharacterAction[0],
-                        triggerMechanics = new FightMechanic[] { mech },
-                        onEvent = new UnityEvent(),
-                        randomChecks = new RandomCheck[0],
-                    }
-                }),
+                new TimelineEvent("Practice", 3600f, new List<RandomEventPool>(), new List<TimelineCharacterEvent>()),
             };
             EditorUtility.SetDirty(ft);
 
